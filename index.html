@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amigo Oculto - Contagem & Segredo</title>
+    <style>
+        /* === ESTILOS BASE: TEMA ESCURO E FOGO SIMPLES === */
+        body {
+            background-color: #111; /* Tema escuro */
+            color: #fff;
+            font-family: 'Verdana', sans-serif;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Para que o confetti não cause barras de rolagem */
+        }
+
+        .container {
+            background-color: rgba(30, 30, 30, 0.9);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(255, 100, 0, 0.5); /* Sombra de fogo/brilho */
+            max-width: 90%;
+        }
+
+        h1 {
+            color: #ffaa00; /* Laranja de destaque */
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        #contador {
+            font-size: 4em;
+            font-weight: bold;
+            color: #00ff99; /* Neon */
+            margin: 30px 0;
+            padding: 10px;
+            border: 2px dashed #00ff99;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        /* Botão de Curiosidade (que agora é um link) */
+        .btn-segredo {
+            background-color: #ff0077; 
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 0, 119, 0.6);
+            transition: background-color 0.3s, transform 0.1s;
+            text-decoration: none; /* Remove o sublinhado do link */
+            display: inline-block;
+        }
+
+        .btn-segredo:hover {
+            background-color: #cc005f;
+            transform: scale(1.05);
+        }
+
+        /* === Estilos para o Confetti (Simulação Simples CSS) === */
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            opacity: 0;
+            animation: cair 3s linear infinite;
+            border-radius: 50%;
+        }
+        
+        /* Variantes de cores e posições para o Confetti */
+        .c1 { background-color: #ff0; left: 10%; animation-delay: 0.5s; width: 12px; height: 12px; }
+        .c2 { background-color: #0ff; left: 30%; animation-delay: 1.5s; width: 8px; height: 8px; }
+        .c3 { background-color: #f0f; left: 50%; animation-delay: 0s; }
+        .c4 { background-color: #f00; left: 70%; animation-delay: 2.5s; width: 15px; height: 15px; }
+        .c5 { background-color: #0f0; left: 90%; animation-delay: 1s; }
+        .c6 { background-color: #ff0; left: 20%; animation-delay: 0.8s; }
+        .c7 { background-color: #f0f; left: 80%; animation-delay: 2.0s; }
+
+        @keyframes cair {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>A Contagem Regressiva para o Mistério!</h1>
+        
+        <p id="contador">Carregando o tempo restante...</p>
+
+        <a href="segredo.html" class="btn-segredo" id="btnDescobrir">
+            Descubra quem eu sou!
+        </a>
+    </div>
+
+    <div id="confettiContainer" style="display: none;">
+        <div class="confetti-piece c1"></div>
+        <div class="confetti-piece c2"></div>
+        <div class="confetti-piece c3"></div>
+        <div class="confetti-piece c4"></div>
+        <div class="confetti-piece c5"></div>
+        <div class="confetti-piece c6"></div>
+        <div class="confetti-piece c7"></div>
+    </div>
+
+    <script>
+        // === JavaScript para a Contagem Regressiva ===
+        
+        // Data e hora: 12 de Dezembro de 2025, 19:00:00
+        const dataFinal = new Date("Dec 12, 2025 19:00:00").getTime();
+        const contadorElemento = document.getElementById("contador");
+        const confettiContainer = document.getElementById("confettiContainer");
+        const btnDescobrir = document.getElementById("btnDescobrir");
+
+        // Atualiza o contador a cada 1 segundo
+        const x = setInterval(function() {
+
+            const agora = new Date().getTime();
+            const distancia = dataFinal - agora;
+
+            // Cálculos
+            const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+            // Exibe o resultado
+            if (distancia > 0) {
+                contadorElemento.innerHTML = 
+                    dias + "d : " + horas + "h : " + minutos + "m : " + segundos + "s";
+            } else {
+                // === Ação do Dia do Evento (Cronômetro Zerado) ===
+                clearInterval(x); 
+                contadorElemento.innerHTML = "🎁 É AGORA! O MISTÉRIO ACABOU! 🎉";
+                
+                confettiContainer.style.display = 'block'; // Mostra o Confetti
+
+                // Mudar o link do botão para uma revelação final (exemplo: link para o sorteio)
+                 btnDescobrir.innerHTML = "Revelação do Sorteio!";
+                 btnDescobrir.href = "revelacao_final.html"; // Mude para o seu link final
+                 btnDescobrir.target = "_blank"; // Abre em nova aba
+            }
+        }, 1000); 
+    </script>
+
+</body>
+</html>
